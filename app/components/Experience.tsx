@@ -40,19 +40,20 @@ const Experience = () => {
                 heading
             ) : (
                 <motion.div
-                    initial={{ opacity: 0 }}
-                    whileInView={{ opacity: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.3, ease: "easeOut" }}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, ease: "easeOut" }}
                 >
                     {heading}
                 </motion.div>
             )}
 
-            <ol className="m-0 list-none p-0">
+            <ol className="m-0 list-none p-0 border-b border-neutral-800/80">
                 {workExperience.map((exp, index) => (
                     <ExperienceItem
                         key={`${exp.company}-${exp.date}`}
+                        index={index}
                         date={exp.date}
                         logo={exp.logo}
                         alt={exp.alt}
@@ -64,7 +65,6 @@ const Experience = () => {
                         locationType={exp.locationType}
                         skills={exp.skills}
                         isCurrent={index === 0}
-                        isLast={index === workExperience.length - 1}
                         liteMotion={liteMotion}
                     />
                 ))}
