@@ -22,9 +22,6 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 const playfairDisplay = Playfair_Display({
   subsets: ['latin'],
-  // Specify weights you want to use for ITALIC style.
-  // Check Google Fonts for available italic weights. Often 400 is standard.
-  weight: ['400', '700'], // Request weights needed, e.g., regular italic, bold italic
   style: ['italic', 'normal'], // IMPORTANT: Request 'italic' style (include 'normal' if you might use it too)
   variable: '--font-playfair-display', // Define a unique CSS variable name
   display: 'swap', // Good for performance
