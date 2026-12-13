@@ -122,26 +122,34 @@ const Contact = () => {
   };
 
   return (
-    <motion.div
+    <div
       id="contact"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.45, ease: "easeOut" }}
       className="w-full mt-20 sm:mt-28"
     >
-      <h2 className="text-[#fff] text-2xl sm:text-2xl font-semibold font-[family-name:var(--font-geist-sans)] mb-5">
+      <motion.h2
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="text-[#fff] text-2xl sm:text-2xl font-semibold font-[family-name:var(--font-geist-sans)] mb-5"
+      >
         <span className="text-[13px] font-light font-[family-name:var(--font-geist-mono)] mr-2 opacity-70">
           04.
         </span>
         Let&apos;s Connect{" "}
-      </h2>
+      </motion.h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 md:gap-12">
         <div className="flex flex-col gap-5 sm:gap-6">
-          <p className="text-[#c4c4c4] font-[family-name:var(--font-geist-sans)] font-light">
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.15, ease: "easeOut" }}
+            className="text-[#c4c4c4] font-[family-name:var(--font-geist-sans)] font-light"
+          >
             I&apos;m always open to discussing new projects, creative ideas, or opportunities. Whether you have a question or just want to say hi, I&apos;ll do my best to get back to you!
-          </p>
+          </motion.p>
           <div className="flex flex-col gap-4 mt-2 sm:mt-4 text-[#c4c4c4]">
             {[
               {
@@ -163,8 +171,12 @@ const Contact = () => {
                 label: "Jerold Gomez on Facebook"
               },
             ].map((link, index) => (
-              <a
+              <motion.a
                 key={index}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: 0.25 + index * 0.1, ease: "easeOut" }}
                 href={link.href}
                 target={link.href.startsWith('mailto:') ? '_self' : '_blank'}
                 rel="noopener noreferrer"
@@ -182,12 +194,16 @@ const Contact = () => {
                   {link.icon}
                 </span>
                 <span className="truncate group-hover:text-white">{link.text}</span>
-              </a>
+              </motion.a>
             ))}
           </div>
         </div>
 
-        <div
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5, delay: 0.45, ease: "easeOut" }}
           className="p-6 rounded-xl border border-neutral-700/50 bg-neutral-900/80 transition-colors duration-300 sm:bg-neutral-800/30 sm:backdrop-blur-sm sm:hover:border-neutral-600/70 sm:hover:shadow-lg sm:hover:shadow-neutral-900/20"
         >
           <h3 className="text-xl sm:text-lg font-semibold mb-5 sm:mb-3 font-[family-name:var(--font-geist-sans)] text-[#fff]">
@@ -283,9 +299,9 @@ const Contact = () => {
               )}
             </motion.button>
           </form>
-        </div>
+        </motion.div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
