@@ -31,14 +31,7 @@ export const workExperience: Experience[] = [
         role: "Data Analyst Intern",
         company: "City College of Tagaytay",
         companyLink: "",
-        description: `Led the end-to-end analysis of the annual student enrollment data to provide strategic insights for the upcoming academic year.
-
-Engineered an automated ETL pipeline using Excel Power Query to consolidate, clean, and validate raw data from a folder of system-generated files, ensuring 100% data integrity.
-
-Connected the validated data model to Power BI to architect and develop a dynamic, interactive dashboard that replaced hours of manual reporting.
-
-Utilized the dashboard to perform and present in-depth statistical analyses, identifying key trends in enrollment numbers per course, student demographics, geographic distribution, and the ratio of new freshmen to transferees, which directly supported data-driven decisions on our institution.
-`,
+        description: ``,
         location: "Tagaytay City, Cavite",
         locationType: "office",
         skills: ["Power Query", "Power BI", "ETL", "Excel", "Statistical Analysis"],
