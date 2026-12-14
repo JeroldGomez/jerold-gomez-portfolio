@@ -1,100 +1,174 @@
-'use client'; 
+'use client';
 
 import Image from "next/image";
-import { ArrowUpRightIcon, CodeBracketIcon } from "@heroicons/react/20/solid"; 
-
+import { ArrowUpRightIcon, CodeBracketIcon } from "@heroicons/react/20/solid";
+import { motion } from "framer-motion";
+import Tilt from "react-parallax-tilt";
+import type { ProjectCategory } from "../data/projects";
 
 interface ProjectCardProps {
+    index: number;
+    total: number;
     title: string;
+    category: ProjectCategory;
     imageUrl: string;
     description: string;
     technologies: string[];
     liveLink?: string | null;
     githubLink?: string | null;
+    reducedMotion?: boolean;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
+    index,
+    total,
     title,
+    category,
     imageUrl,
     description,
     technologies,
     liveLink,
     githubLink,
+    reducedMotion = false,
 }) => {
-    const cardContent = (
+    const paragraphs = description
+        .split('\n\n')
+        .map((p) => p.trim())
+        .filter(Boolean);
 
-            <div className="p-5 sm:p-6 rounded-xl bg-neutral-800/40 backdrop-blur-md border border-neutral-700/60 hover:border-white/20 transition-all duration-300 hover:shadow-xl hover:shadow-neutral-900/30 flex flex-col h-full group/card transform hover:scale-[1.01] transition-transform duration-300">
-                <div className="relative w-full aspect-[16/9] rounded-md overflow-hidden mb-4 border border-neutral-700/50 group-hover/card:border-white/30 transition-colors duration-300">
-                    <div className="absolute inset-0 bg-gradient-to-t from-neutral-900/50 to-transparent opacity-0 transition-opacity duration-300 z-10" />
-                    <Image
-                    src={imageUrl}
-                    alt={`Screenshot of ${title}`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover/card:scale-105"
-                    />
+    const formattedIndex = String(index + 1).padStart(2, '0');
+    const formattedTotal = String(total).padStart(2, '0');
+
+    const cardBody = (
+        <article className="group/proj relative overflow-hidden rounded-xl border border-neutral-800/90 bg-neutral-900/70 backdrop-blur-md transition-colors duration-200 hover:border-neutral-700/90">
+            <div className="grid grid-cols-1 md:grid-cols-[15rem_minmax(0,1fr)] gap-6 md:gap-7 p-5 sm:p-6">
+                {/* Left preview & metadata */}
+                <div className="flex flex-col gap-3">
+                    <motion.div
+                        initial={reducedMotion ? false : { opacity: 0, scale: 0.96 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                        className="relative aspect-[16/10] md:aspect-[4/3] w-full overflow-hidden rounded-lg border border-white/10 bg-neutral-950/70"
+                    >
+                        <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+                        <Image
+                            src={imageUrl}
+                            alt={`Preview of ${title}`}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 240px"
+                            className="object-cover transition-transform duration-500 ease-out group-hover/proj:scale-[1.04]"
+                        />
+                    </motion.div>
+
+                    <motion.div
+                        initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.3, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+                        className="flex items-center justify-between text-xs font-[family-name:var(--font-geist-mono)] text-[#929DA7] tabular-nums"
+                    >
+                        <span>
+                            <span className="text-white">{formattedIndex}</span>
+                            <span className="mx-1 text-neutral-600">/</span>
+                            <span>{formattedTotal}</span>
+                        </span>
+                        <span className="text-cyan-300/90">{category}</span>
+                    </motion.div>
                 </div>
 
-                {/* Text Content */}
-                <div className="flex flex-col flex-grow">
-                    <h3 className="text-[#fff] text-lg sm:text-xl font-semibold font-[family-name:var(--font-geist-sans)] mb-2 group-hover/card:text-white transition-colors duration-300">
-                    {title}
-                    </h3>
-                    <div className="text-sm text-[#929DA7] leading-relaxed mb-4 flex-grow font-[family-name:var(--font-geist-sans)] transition-colors duration-300 group-hover/card:text-[#c4c4c4]">
-                        {description.split('\n\n').map((paragraph, index) => (
-                            <p key={index} className="mb-3 last:mb-0">
-                                {paragraph.trim()}
-                            </p>
-                        ))}
-                    </div>
+                {/* Right details with staggered micro-reveals */}
+                <div className="min-w-0 flex flex-col">
+                    <motion.h3
+                        initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.32, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                        className="text-lg sm:text-xl font-semibold text-white leading-snug font-[family-name:var(--font-geist-sans)]"
+                    >
+                        {title}
+                    </motion.h3>
 
-                    {/* Technologies */}
-                    <div className="mb-4">
-                    <h4 className="text-[#fff] text-xs font-semibold font-[family-name:var(--font-geist-mono)] mb-1.5 uppercase tracking-wider group-hover/card:text-white/90 transition-colors duration-300">
-                        Technologies
-                    </h4>
-                    <div className="flex flex-wrap gap-2">
-                        {technologies.map((tech) => (
-                        <span
-                            key={tech}
-                            className="text-xs font-[family-name:var(--font-geist-mono)] bg-cyan-900/30 text-cyan-300 px-2.5 py-1 rounded-lg border border-cyan-700/30 hover:bg-cyan-900/50 hover:border-cyan-700/50 transition-all duration-300"
-                        >
-                            {tech}
-                        </span>
+                    <motion.div
+                        initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.34, delay: 0.13, ease: [0.16, 1, 0.3, 1] }}
+                        className="mt-3 flex-grow space-y-3 text-sm leading-relaxed text-[#929DA7] font-[family-name:var(--font-geist-sans)]"
+                    >
+                        {paragraphs.map((paragraph, pIndex) => (
+                            <p key={pIndex}>{paragraph}</p>
                         ))}
-                    </div>
-                    </div>
+                    </motion.div>
 
-                    {/* Links */}
-                    <div className="flex items-center gap-4 mt-auto pt-3 border-t border-neutral-700/50 group-hover/card:border-white/20 transition-colors duration-300">
-                    {liveLink && (
-                        <a
-                        href={liveLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs font-medium font-[family-name:var(--font-geist-mono)] text-[#fff] transition-all duration-300 inline-flex items-center gap-1.5 group/link hover:translate-x-0.5"
+                    <motion.p
+                        initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.32, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                        className="mt-5 pt-3 border-t border-neutral-800/80 text-xs leading-relaxed font-[family-name:var(--font-geist-mono)] text-[#c4c4c4]/85"
+                    >
+                        {technologies.map((tech, techIndex) => (
+                            <span key={tech}>
+                                <span className="text-[#d4d4d4]">{tech.trim()}</span>
+                                {techIndex < technologies.length - 1 && (
+                                    <span className="mx-2 text-neutral-600" aria-hidden="true">·</span>
+                                )}
+                            </span>
+                        ))}
+                    </motion.p>
+
+                    {(liveLink || githubLink) && (
+                        <motion.div
+                            initial={reducedMotion ? false : { opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.3, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                            className="mt-4 flex flex-wrap items-center gap-5"
                         >
-                        Live Demo
-                        <ArrowUpRightIcon className="w-3.5 h-3.5 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
-                        </a>
+                            {liveLink && (
+                                <a
+                                    href={liveLink}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group/link inline-flex items-center gap-1.5 text-xs font-medium font-[family-name:var(--font-geist-mono)] text-white hover:text-cyan-300 transition-colors duration-200"
+                                >
+                                    <span>Live Demo</span>
+                                    <ArrowUpRightIcon className="w-3.5 h-3.5 opacity-80 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                                </a>
+                            )}
+                            {githubLink && (
+                                <a
+                                    href={githubLink}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group/link inline-flex items-center gap-1.5 text-xs font-medium font-[family-name:var(--font-geist-mono)] text-white hover:text-cyan-300 transition-colors duration-200"
+                                >
+                                    <CodeBracketIcon className="w-3.5 h-3.5 opacity-75" />
+                                    <span>Source Code</span>
+                                    <ArrowUpRightIcon className="w-3.5 h-3.5 opacity-70 transition-transform duration-200 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
+                                </a>
+                            )}
+                        </motion.div>
                     )}
-                    {githubLink && (
-                        <a
-                        href={githubLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-xs font-medium font-[family-name:var(--font-geist-mono)] text-[#fff] transition-all duration-300 inline-flex items-center gap-1.5 group/link hover:translate-x-0.5"
-                        >
-                        <Image src="/github.png" alt="GitHub" width={14} height={14} className="opacity-70 group-hover/link:opacity-100 transition-opacity duration-300" />
-                        Source Code
-                        <CodeBracketIcon className="w-3.5 h-3.5 transition-transform group-hover/link:-translate-x-0.5 group-hover/link:translate-x-0.5" />
-                        </a>
-                    )}
-                    </div>
                 </div>
             </div>
+        </article>
     );
-  return <div className="group h-full">{cardContent}</div>;
+
+    if (reducedMotion) {
+        return cardBody;
+    }
+
+    return (
+        <Tilt
+            className="overflow-hidden rounded-xl"
+            perspective={1200}
+            glareEnable={true}
+            glareMaxOpacity={0.06}
+            glarePosition="all"
+            scale={1.008}
+            tiltMaxAngleX={2.5}
+            tiltMaxAngleY={2.5}
+            transitionSpeed={900}
+        >
+            {cardBody}
+        </Tilt>
+    );
 };
 
 export default ProjectCard;

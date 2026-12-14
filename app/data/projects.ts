@@ -1,5 +1,8 @@
+export type ProjectCategory = "NLP & AI" | "Data & BI" | "Engineering";
+
 export type Project = {
     title: string;
+    category: ProjectCategory;
     imageUrl: string;
     description: string;
     technologies: string[];
@@ -10,6 +13,7 @@ export type Project = {
 export const projectsData: Project[] = [
     {
         title: "AI-Powered Student Chatbot",
+        category: "NLP & AI",
         imageUrl: "/openai-thesis.svg",
         description: `Our thesis project introduces an innovative AI-powered chatbot system designed to enhance student support services at the Office of Student Empowerment and Support (OSES) of City College of Tagaytay. This intelligent system aims to provide real-time responses to common student inquiries.
 
@@ -20,6 +24,7 @@ export const projectsData: Project[] = [
     },
     {
         title: "E-commerce Website Optimization Analysis",
+        category: "Data & BI",
         imageUrl: "/Google_c.svg",
         description:
         `As part of my Google Data Analytics Professional Certificate, I conducted a comprehensive case study focused on optimizing conversion rates for an e-commerce website using a large real-world dataset (170K+ records) from Kaggle.
@@ -31,6 +36,7 @@ export const projectsData: Project[] = [
     },
     {
         title: "Amazon Fine Food Review Sentiment Analysis",
+        category: "NLP & AI",
         imageUrl: "/amazon2.png",
         description:
         `Performing sentiment analysis on over 500,000 Amazon food reviews using two NLP approaches: VADER and the RoBERTa pre-trained transformer model. 
@@ -42,6 +48,7 @@ export const projectsData: Project[] = [
     },
     {
         title: "E-Commerce Laptop Price Comparison Web Scraping",
+        category: "Engineering",
         imageUrl: "/code_2.svg",
         description:
         `Developed a Python-based web scraper to collect and compare laptop prices from Amazon. 
@@ -53,6 +60,7 @@ export const projectsData: Project[] = [
     },
     {
         title: "Coronavirus Data Exploration",
+        category: "Data & BI",
         imageUrl: "/coro.svg",
         description:
         "A data analysis and visualization project focused on understanding the spread, impact, and trends of COVID-19 using real-world datasets. The project demonstrates my ability to work with large, public health datasets and apply data science techniques to extract meaningful insights.",
@@ -62,6 +70,7 @@ export const projectsData: Project[] = [
     },
     {
         title: "Personal Portfolio Website",
+        category: "Engineering",
         imageUrl: "/jb.png",
         description:
         "This very portfolio! Built with Next.js, Tailwind CSS, and showcasing a blend of data science projects and my journey in tech.",
@@ -69,4 +78,4 @@ export const projectsData: Project[] = [
         liveLink: null,
         githubLink: "https://github.com/JeroldGomez/jerold-gomez-portfolio",
     },
-]; 
+];
