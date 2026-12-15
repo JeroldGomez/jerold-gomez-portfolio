@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { ArrowUpRightIcon, CodeBracketIcon } from "@heroicons/react/20/solid";
 import { motion } from "framer-motion";
-import Tilt from "react-parallax-tilt";
 import type { ProjectCategory } from "../data/projects";
 
 interface ProjectCardProps {
@@ -150,25 +149,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         </article>
     );
 
-    if (reducedMotion) {
-        return cardBody;
-    }
-
-    return (
-        <Tilt
-            className="overflow-hidden rounded-xl"
-            perspective={1200}
-            glareEnable={true}
-            glareMaxOpacity={0.06}
-            glarePosition="all"
-            scale={1.008}
-            tiltMaxAngleX={2.5}
-            tiltMaxAngleY={2.5}
-            transitionSpeed={900}
-        >
-            {cardBody}
-        </Tilt>
-    );
+    return cardBody;
 };
 
 export default ProjectCard;

@@ -1,6 +1,7 @@
 'use client'; 
 
 import CircleNavBar from "./components/CircleNavBar";
+import LoadingScreen from "./components/LoadingScreen";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Experience from "./components/Experience";
@@ -12,6 +13,7 @@ import Footer from "./components/Footer";
 export default function Home() {
   return (
     <div className="relative">
+      <LoadingScreen />
       <CircleNavBar />
       
       <Hero />
