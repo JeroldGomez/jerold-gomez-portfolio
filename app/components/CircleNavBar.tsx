@@ -13,7 +13,7 @@ const navItems = [
   { id: 'contact', icon: <EnvelopeIcon className="w-5 h-5" />, label: 'Contact' },
 ];
 
-export default function CircleNavBar() {
+export default function CircleNavBar({ ready = true }: { ready?: boolean }) {
   // Enable smooth scroll behavior
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -40,8 +40,8 @@ export default function CircleNavBar() {
 
       <motion.div 
         initial={{ y: 100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: 'spring', stiffness: 120, damping: 20, delay: 0.5 }}
+        animate={ready ? { y: 0, opacity: 1 } : { y: 100, opacity: 0 }}
+        transition={{ type: 'spring', stiffness: 140, damping: 20, delay: ready ? 0.45 : 0 }}
         className="flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-full border border-neutral-700/50 bg-neutral-900/50  backdrop-blur-lg shadow-xl shadow-black/30"
         // className="flex items-center gap-2 px-4 py-2 rounded-full border border-neutral-700/60 bg-neutral-900/80 backdrop-blur-md shadow-lg"
       >

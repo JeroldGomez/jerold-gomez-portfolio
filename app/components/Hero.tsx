@@ -1,7 +1,30 @@
-import Image from "next/image";
-import { motion } from 'framer-motion';
+'use client';
 
-const Hero = () => {
+import Image from "next/image";
+import { motion, useReducedMotion } from 'framer-motion';
+
+interface HeroProps {
+    ready?: boolean;
+}
+
+const heroEase = [0.16, 1, 0.3, 1] as const;
+
+const Hero: React.FC<HeroProps> = ({ ready = true }) => {
+    const prefersReducedMotion = Boolean(useReducedMotion());
+
+    const animateState = (delay: number) =>
+        prefersReducedMotion
+            ? {
+                  initial: false as const,
+                  animate: { opacity: 1, y: 0 },
+                  transition: { duration: 0 },
+              }
+            : {
+                  initial: { opacity: 0, y: 22 },
+                  animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 },
+                  transition: { duration: 0.6, delay: ready ? delay : 0, ease: heroEase },
+              };
+
     return (
         <section className="
         h-screen
@@ -17,26 +40,20 @@ const Hero = () => {
         relative z-10
         ">
         <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            {...animateState(0.05)}
             id="home"
             className="text-sm font-light leading-relaxed font-[family-name:var(--font-geist-mono)] text-[#fff]"
         >
             Hi, my name is <br /><br />
             <motion.span 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-5xl font-bold font-[family-name:var(--font-geist-sans)] text-[#fff]"
+            {...animateState(0.16)}
+            className="inline-block text-5xl font-bold font-[family-name:var(--font-geist-sans)] text-[#fff]"
             >
             Jerold Gomez
             </motion.span> <br />
             <motion.span 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-[#929DA7] text-5xl font-bold font-[family-name:var(--font-geist-sans)]"
+            {...animateState(0.28)}
+            className="inline-block text-[#929DA7] text-5xl font-bold font-[family-name:var(--font-geist-sans)]"
             >
             A data{" "} 
             <span className="font-normal text-[color:var(--primary-text-color)] font-[family-name:var(--font-playfair-display)] italic">
@@ -46,9 +63,7 @@ const Hero = () => {
             </motion.span>
         </motion.p>
         <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
+            {...animateState(0.4)}
             className="text-xl font-semibold font-[family-name:var(--font-geist-sans)] text-[#929DA7]"
         > 
             I find joy in unraveling the insights hidden within data sets and transforming them into {" "}
@@ -58,9 +73,7 @@ const Hero = () => {
         </motion.p>
 
         <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
+            {...animateState(0.52)}
             className="flex gap-4 items-center flex-col sm:flex-row font-[family-name:var(--font-geist-sans)]"
         >
             <motion.a
@@ -88,4 +101,4 @@ const Hero = () => {
     );
 };
 
-export default Hero; 
+export default Hero;

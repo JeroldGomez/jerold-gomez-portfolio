@@ -1,5 +1,6 @@
-'use client'; 
+'use client';
 
+import { useCallback, useState } from "react";
 import CircleNavBar from "./components/CircleNavBar";
 import LoadingScreen from "./components/LoadingScreen";
 import Hero from "./components/Hero";
@@ -11,12 +12,15 @@ import Footer from "./components/Footer";
 
 
 export default function Home() {
+  const [introDone, setIntroDone] = useState(false);
+  const handleLoadingComplete = useCallback(() => setIntroDone(true), []);
+
   return (
     <div className="relative">
-      <LoadingScreen />
-      <CircleNavBar />
+      <LoadingScreen onComplete={handleLoadingComplete} />
+      <CircleNavBar ready={introDone} />
       
-      <Hero />
+      <Hero ready={introDone} />
 
       <section className="
         w-full 
