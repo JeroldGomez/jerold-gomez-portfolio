@@ -1,5 +1,8 @@
 export type Experience = {
     date: string;
+    startDate: string;
+    endDate: string | null;
+    inclusive?: boolean;
     logo: string;
     alt: string;
     role: string;
@@ -14,6 +17,8 @@ export type Experience = {
 export const workExperience: Experience[] = [
     {
         date: "Oct 2025 — Present",
+        startDate: "2025-10",
+        endDate: null,
         logo: "/zuellig_svg.svg",
         alt: "Zuellig Pharma Logo",
         role: "CRM & Sales Data Analyst",
@@ -26,6 +31,9 @@ export const workExperience: Experience[] = [
     },
     {
         date: "Aug — Sep 2024",
+        startDate: "2024-08",
+        endDate: "2024-09",
+        inclusive: true,
         logo: "/cct_logo_t_main.svg",
         alt: "City College of Tagaytay Logo",
         role: "Data Analyst Intern",

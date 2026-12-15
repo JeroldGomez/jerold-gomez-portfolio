@@ -55,6 +55,9 @@ const Experience = () => {
                         key={`${exp.company}-${exp.date}`}
                         index={index}
                         date={exp.date}
+                        startDate={exp.startDate}
+                        endDate={exp.endDate}
+                        inclusive={exp.inclusive}
                         logo={exp.logo}
                         alt={exp.alt}
                         role={exp.role}

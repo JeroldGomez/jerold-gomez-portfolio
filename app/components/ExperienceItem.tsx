@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRightIcon } from "@heroicons/react/20/solid";
 import { motion } from "framer-motion";
@@ -7,6 +8,9 @@ import { motion } from "framer-motion";
 interface ExperienceItemProps {
     index?: number;
     date: string;
+    startDate: string;
+    endDate: string | null;
+    inclusive?: boolean;
     logo: string;
     alt: string;
     role: string;
@@ -20,9 +24,51 @@ interface ExperienceItemProps {
     liteMotion?: boolean;
 }
 
+function formatDuration(
+    startDate: string,
+    endDate: string | null,
+    inclusive: boolean,
+    nowYear: number,
+    nowMonth: number
+): string {
+    const [startYear, startMonth] = startDate.split("-").map(Number);
+    let endYear = nowYear;
+    let endMonth = nowMonth;
+
+    if (endDate) {
+        const [parsedYear, parsedMonth] = endDate.split("-").map(Number);
+        endYear = parsedYear;
+        endMonth = parsedMonth;
+    }
+
+    let totalMonths = (endYear - startYear) * 12 + (endMonth - startMonth);
+    if (inclusive) {
+        totalMonths += 1;
+    }
+    if (totalMonths < 1) {
+        totalMonths = 1;
+    }
+
+    const years = Math.floor(totalMonths / 12);
+    const months = totalMonths % 12;
+    const parts: string[] = [];
+
+    if (years > 0) {
+        parts.push(`${years} ${years === 1 ? "year" : "years"}`);
+    }
+    if (months > 0) {
+        parts.push(`${months} ${months === 1 ? "month" : "months"}`);
+    }
+
+    return parts.join(" ");
+}
+
 const ExperienceItem: React.FC<ExperienceItemProps> = ({
     index = 0,
     date,
+    startDate,
+    endDate,
+    inclusive = false,
     logo,
     alt,
     role,
@@ -35,6 +81,27 @@ const ExperienceItem: React.FC<ExperienceItemProps> = ({
     isCurrent = false,
     liteMotion = false,
 }) => {
+    const [nowParts, setNowParts] = useState<{ year: number; month: number } | null>(null);
+
+    useEffect(() => {
+        const now = new Date();
+        setNowParts({
+            year: now.getFullYear(),
+            month: now.getMonth() + 1,
+        });
+    }, []);
+
+    const durationLabel =
+        endDate || nowParts
+            ? formatDuration(
+                  startDate,
+                  endDate,
+                  inclusive,
+                  nowParts?.year ?? 2026,
+                  nowParts?.month ?? 12
+              )
+            : null;
+
     const highlights = description
         .split("\n")
         .map((line) => line.trim())
@@ -67,6 +134,11 @@ const ExperienceItem: React.FC<ExperienceItemProps> = ({
                 >
                     {date}
                 </time>
+                {durationLabel && (
+                    <span className="text-[11px] font-[family-name:var(--font-geist-mono)] tabular-nums text-[#c4c4c4]/80">
+                        {durationLabel}
+                    </span>
+                )}
                 <p className="text-xs leading-relaxed text-[#929DA7]/85 font-[family-name:var(--font-geist-sans)]">
                     <span>{workModeLabel}</span>
                     <span className="mx-1.5 text-neutral-600" aria-hidden="true">·</span>
