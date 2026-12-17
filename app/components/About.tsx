@@ -7,10 +7,9 @@ import { ArrowUpRightIcon } from "@heroicons/react/20/solid";
 
 const focusAreas = [
   "Data Science",
-  "Natural Language Processing",
-  "OpenAI",
-  "Firebase",
-  "Node.js",
+  "Polars",
+  "Automation",
+  "Business Intelligence (BI)",
 ];
 
 const About = () => {
@@ -87,28 +86,28 @@ const About = () => {
           transition={{ duration: 0.45, delay: 0.22, ease: "easeOut" }}
           className="min-w-0 flex flex-col"
         >
-          <p className="font-[family-name:var(--font-geist-sans)] text-base sm:text-lg font-medium text-white leading-relaxed">
-            I am a{" "}
+          {/* <p className="font-[family-name:var(--font-geist-sans)] text-base sm:text-lg font-medium text-white leading-relaxed">
+            I love uncovering the patterns hidden in messy{" "}
             <span className="font-normal font-[family-name:var(--font-playfair-display)] italic text-white">
-              Computer Science{" "}
+                datasets{" "}
             </span>
-            graduate specializing in data science and AI. I enjoy working on projects that combine intelligent technologies and practical applications to improve user experiences and streamline processes.
-          </p>
+            and turning raw numbers into clear, actionable stories.
+          </p> */}
 
-          <div className="mt-4 space-y-4 font-[family-name:var(--font-geist-sans)] text-sm sm:text-[15px] text-[#929DA7] leading-relaxed">
+          <div className="mt-3 space-y-4 font-[family-name:var(--font-geist-sans)] text-sm sm:text-[15px] text-[#929DA7] leading-relaxed">
             <p>
-              Currently, I am exploring the field of artificial intelligence more deeply through my thesis project, the development of an{" "}
+              Day to day, I work with{" "}
               <span className="font-normal text-white font-[family-name:var(--font-playfair-display)] italic">
-                AI-powered chatbot{" "}
+                Python, Polars, and Salesforce{" "}
               </span>
-              that assists students with general inquiries at our institution. This project involves tools such as OpenAI, Firebase, and Node.js, and has strengthened my skills in natural language processing, chatbot development, and cloud integration.
+                to wrangle large operational datasets, model commercial KPIs, and shape business intelligence that helps sales operations move faster and make sharper decisions.
             </p>
             <p>
-              Outside of academics, I&apos;m constantly learning new technologies, experimenting with innovative solutions, and looking for ways to apply my knowledge to{" "}
+              What keeps me hooked on data is the craft of making complexity feel{" "}
               <span className="font-normal font-[family-name:var(--font-playfair-display)] italic text-white">
-                create meaningful impact{" "}
+                simple
               </span>
-              through tech.
+              , from cleaning tangled tables and spotting subtle trends to pairing analytics with automation to create meaningful impact across real-world teams.
             </p>
           </div>
 
